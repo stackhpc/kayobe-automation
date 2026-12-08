@@ -85,6 +85,13 @@ ENV KAYOBE_USER=stack
 ARG KAYOBE_USER_UID=1000
 ARG KAYOBE_USER_GID=1000
 
+# Remove the default ubuntu user and group (UID/GID 1000) shipped in Ubuntu
+# 23.04+ images. Otherwise it collides with the stack user, and kayobe-automation
+# runs as ubuntu with HOME=/home/ubuntu.
+# https://bugs.launchpad.net/cloud-images/+bug/2064537
+RUN if [ "$(grep "^PRETTY_NAME=\"Ubuntu" /etc/os-release)" ] && id ubuntu >/dev/null 2>&1; then \
+    userdel -r ubuntu; fi
+
 RUN groupadd -g $KAYOBE_USER_GID -o stack &&  \
     if [ "$(grep "^PRETTY_NAME=\"Rocky Linux" /etc/os-release)" ] ; then \
         useradd -u $KAYOBE_USER_UID -g $KAYOBE_USER_GID \

@@ -21,4 +21,8 @@ amp_image_owner_id: "{{ hostvars.localhost.amp_image_owner_id | default('amp_ima
 amp_boot_network_list: "{{ hostvars.localhost.amp_boot_network_list | default('amp_boot_network_list_placeholder') }}"
 amp_secgroup_list: "{{ hostvars.localhost.amp_secgroup_list | default('amp_secgroup_list_placeholder') }}"
 amp_flavor_id: "{{ hostvars.localhost.amp_flavor_id | default('amp_flavor_id_placeholder') }}"
+
+# Kolla queries compute api to retrieve existing id, see:
+# https://github.com/openstack/kolla-ansible/commit/3e4cfd49da38c7db2ac3ad47a75dc89b14cbb513
+nova_compute_id: "{{ inventory_hostname | to_uuid }}"
 {% endraw %}
